@@ -1,0 +1,20 @@
+overwrite: true
+schema: 
+  - "http://localhost:4000/graphql"
+  - ./src/gql/client-schema.graphql
+documents: "src/gql/**/*.{ts,tsx}"
+generates:
+  src/gql/generated/gqlHooks.tsx:
+    plugins:
+      - add:
+          content: '/* eslint-disable */'
+      - "typescript"
+      - "typescript-operations"
+      - "typescript-react-apollo"
+    config:
+      withHooks: true
+      withFragmentSpreads: true
+      withComponent: false
+      withHOC: false
+      dedupeOperationSuffix: true
+      skipTypename: false

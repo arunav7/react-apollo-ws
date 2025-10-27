@@ -1,0 +1,23 @@
+extend type User {
+    isSelected: Boolean!
+}
+
+extend type BillingAccount {
+    isExpanded: Boolean!
+}
+
+extend type Product {
+    isSelected: Boolean!
+}
+
+type UIState {
+    isUserFormOpen: Boolean!
+}
+
+extend type Query {
+    uiState: UIState!
+}
+
+extend type Mutation {
+    toggleUserForm: Boolean!
+}
